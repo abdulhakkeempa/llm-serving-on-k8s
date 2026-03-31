@@ -1,0 +1,15 @@
+{
+  "model": "qwen2-5-1-5b-instruct",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a concise Kubernetes assistant."
+    },
+    {
+      "role": "user",
+      "content": "Give me three practical tips to demo LLM serving on Kubernetes successfully."
+    }
+  ],
+  "temperature": 0.2,
+  "max_tokens": 180
+}

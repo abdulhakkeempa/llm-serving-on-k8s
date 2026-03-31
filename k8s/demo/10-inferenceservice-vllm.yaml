@@ -1,0 +1,42 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: qwen-vllm
+  namespace: kcd-demo
+  annotations:
+    serving.kserve.io/deploymentMode: RawDeployment
+spec:
+  predictor:
+    serviceAccountName: kserve-vllm
+    minReplicas: 1
+    maxReplicas: 1
+    containers:
+      - name: kserve-container
+        image: vllm/vllm-openai:v0.8.4
+        imagePullPolicy: IfNotPresent
+        args:
+          - --model=Qwen/Qwen2.5-1.5B-Instruct
+          - --served-model-name=qwen2-5-1-5b-instruct
+          - --host=0.0.0.0
+          - --port=8080
+          - --gpu-memory-utilization=0.90
+          - --max-model-len=4096
+        ports:
+          - containerPort: 8080
+            protocol: TCP
+        env:
+          - name: HF_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: hf-token
+                key: HF_TOKEN
+                optional: true
+        resources:
+          requests:
+            cpu: "4"
+            memory: 12Gi
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "6"
+            memory: 16Gi
+            nvidia.com/gpu: "1"
